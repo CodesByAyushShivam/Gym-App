@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-gym-bg: #F8F9FA;
+  --color-gym-dark: #111827;
+  --color-gym-orange: #F97316;
+  --color-gym-orange-deep: #EA580C;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #F8F9FA;
+  color: #111827;
+}
+
+.shadow-soft {
+  box-shadow: 0 10px 30px -10px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04);
+}
+
+.shadow-orange-glow {
+  box-shadow: 0 18px 36px -12px rgba(234, 88, 12, 0.42);
+}
+
+.hero-orange-gradient {
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+}
+
+/* Google Pay-style Attendance Confirmation Animations */
+@keyframes gpay-pop {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gpay-ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes gpay-check-draw {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-gpay-pop {
+  animation: gpay-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gpay-ripple {
+  animation: gpay-ripple 1.2s ease-out infinite;
+}
+
+.animate-gpay-check {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: gpay-check-draw 0.45s ease-out 0.22s forwards;
+}
