@@ -51,27 +51,27 @@ export default function DateMembersDrawer({
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-[#111827]/45 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#052E16]/45 backdrop-blur-[4px]"
         onClick={onClose}
       />
 
       {/* Slide-over panel */}
-      <aside className="relative z-10 w-full max-w-md bg-[#F8F9FA] h-full shadow-2xl flex flex-col">
+      <aside className="relative z-10 w-full max-w-md gym-ambient-bg h-full shadow-2xl flex flex-col border-l border-emerald-200/60">
         {/* Header */}
-        <div className="bg-[#111827] text-white px-6 py-5 flex items-center justify-between">
+        <div className="dark-green-surface text-white px-6 py-5 flex items-center justify-between">
           <div>
-            <div className="text-[11px] uppercase tracking-widest text-orange-400 font-semibold flex items-center gap-1.5">
+            <div className="text-[11px] uppercase tracking-widest text-emerald-300 font-semibold flex items-center gap-1.5">
               <CalendarDays className="w-3.5 h-3.5" />
               Expiry Details
             </div>
-            <h3 className="text-lg font-extrabold mt-0.5">{formatDateShort(selectedDate)}</h3>
-            <p className="text-xs text-slate-400">
+            <h3 className="font-display text-lg font-extrabold mt-0.5">{formatDateShort(selectedDate)}</h3>
+            <p className="text-xs text-emerald-100/70">
               {dayMembers.length} {dayMembers.length === 1 ? 'member' : 'members'} on this date
             </p>
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-2xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-2xl glass-pill hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -82,7 +82,7 @@ export default function DateMembersDrawer({
           {dayMembers.length === 0 ? (
             <div className="bg-white rounded-3xl p-8 text-center shadow-soft">
               <CalendarDays className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-              <div className="font-bold text-[#111827]">No memberships expiring</div>
+              <div className="font-bold text-[#0A0F0D]">No memberships expiring</div>
               <p className="text-xs text-slate-500 mt-1">
                 Select a red, amber, or green highlighted date to view reminders.
               </p>
@@ -113,11 +113,11 @@ export default function DateMembersDrawer({
               return (
                 <div
                   key={member.id}
-                  className="bg-white rounded-3xl p-4 shadow-soft space-y-3 border border-slate-100"
+                  className="glass-card rounded-3xl p-4 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-bold text-[#111827] flex items-center gap-2 flex-wrap">
+                      <div className="font-bold text-[#0A0F0D] flex items-center gap-2 flex-wrap">
                         <span>{member.name}</span>
                         <span className="text-[11px] font-medium text-slate-400">
                           {member.id}
@@ -134,7 +134,7 @@ export default function DateMembersDrawer({
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs bg-[#F8F9FA] rounded-2xl px-3 py-2">
+                  <div className="flex items-center justify-between text-xs bg-white/65 rounded-2xl px-3 py-2 border border-white/80">
                     <span className="text-slate-500">
                       Paid:{' '}
                       <strong className="text-emerald-700">{formatINR(member.paidAmount)}</strong>
@@ -172,7 +172,7 @@ export default function DateMembersDrawer({
                     {member.dueAmount > 0 ? (
                       <button
                         onClick={() => onMarkPaid(member.id)}
-                        className="py-2 px-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                        className="py-2 px-2 rounded-xl dark-green-surface hover:opacity-95 text-emerald-200 text-[11px] font-semibold flex items-center justify-center gap-1 transition-opacity cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Clear Due

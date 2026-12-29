@@ -2,10 +2,15 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-gym-bg: #F8F9FA;
-  --color-gym-dark: #111827;
-  --color-gym-orange: #F97316;
-  --color-gym-orange-deep: #EA580C;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-gym-bg: #F3F7F4;
+  --color-gym-dark: #0A0F0D;
+  --color-gym-forest: #064E3B;
+  --color-gym-pine: #052E16;
+  --color-gym-green: #10B981;
+  --color-gym-green-light: #34D399;
+  --color-gym-mint: #A7F3D0;
 }
 
 :root {
@@ -15,20 +20,136 @@
 html,
 body {
   font-family: var(--font-sans);
-  background-color: #F8F9FA;
-  color: #111827;
+  color: #0A0F0D;
+  min-height: 100%;
+}
+
+/* Soft ambient mint & emerald mesh so glassmorphism cards pop with real depth */
+.gym-ambient-bg {
+  background-color: #F2F7F4;
+  background-image:
+    radial-gradient(48rem 36rem at 8% 4%, rgba(52, 211, 153, 0.24) 0%, rgba(52, 211, 153, 0) 62%),
+    radial-gradient(42rem 32rem at 94% 12%, rgba(6, 78, 59, 0.14) 0%, rgba(6, 78, 59, 0) 60%),
+    radial-gradient(40rem 30rem at 52% 96%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 65%),
+    linear-gradient(180deg, #F4F8F5 0%, #EEF4F0 100%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 30px -12px rgba(6, 78, 59, 0.14),
+    0 2px 8px -2px rgba(10, 15, 13, 0.05);
+}
+
+.glass-header {
+  background: rgba(244, 248, 245, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(6, 78, 59, 0.08);
+}
+
+.glass-dark {
+  background: rgba(10, 15, 13, 0.86);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  box-shadow:
+    0 1px 0 rgba(167, 243, 208, 0.12) inset,
+    0 20px 44px -16px rgba(5, 46, 22, 0.55);
+}
+
+.glass-green {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(6, 78, 59, 0.28) 100%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(110, 231, 183, 0.34);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 243, 208, 0.24);
 }
 
 .shadow-soft {
-  box-shadow: 0 10px 30px -10px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04);
+  box-shadow:
+    0 10px 30px -12px rgba(6, 78, 59, 0.14),
+    0 2px 8px -2px rgba(10, 15, 13, 0.05);
 }
 
-.shadow-orange-glow {
-  box-shadow: 0 18px 36px -12px rgba(234, 88, 12, 0.42);
+.shadow-card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 28px -10px rgba(6, 78, 59, 0.12),
+    0 2px 6px -1px rgba(10, 15, 13, 0.04);
 }
 
-.hero-orange-gradient {
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+.shadow-green-glow {
+  box-shadow:
+    0 22px 44px -16px rgba(6, 78, 59, 0.52),
+    0 8px 20px -8px rgba(16, 185, 129, 0.38);
+}
+
+.shadow-mint-glow {
+  box-shadow: 0 10px 26px -8px rgba(52, 211, 153, 0.55);
+}
+
+/* Primary Brand Gradients */
+.hero-green-gradient {
+  background: linear-gradient(135deg, #064E3B 0%, #047857 52%, #10B981 100%);
+}
+
+.cta-green-gradient {
+  background: linear-gradient(135deg, #34D399 0%, #10B981 55%, #059669 100%);
+}
+
+.dark-green-surface {
+  background:
+    radial-gradient(90% 80% at 96% 6%, rgba(52, 211, 153, 0.28) 0%, rgba(52, 211, 153, 0) 58%),
+    linear-gradient(145deg, #0A0F0D 0%, #052E16 58%, #064E3B 100%);
+}
+
+.pass-hero-surface {
+  background:
+    radial-gradient(110% 78% at 94% 4%, rgba(110, 231, 183, 0.42) 0%, rgba(110, 231, 183, 0) 54%),
+    radial-gradient(90% 72% at 6% 98%, rgba(5, 46, 22, 0.72) 0%, rgba(5, 46, 22, 0) 58%),
+    linear-gradient(148deg, #0A0F0D 0%, #064E3B 46%, #059669 86%, #10B981 100%);
+  border: 1px solid rgba(167, 243, 208, 0.26);
+}
+
+.pass-dot-grid {
+  background-image: radial-gradient(rgba(167, 243, 208, 0.2) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.pass-qr-brackets {
+  position: relative;
+}
+
+@keyframes pass-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pass-in {
+  animation: pass-fade-up 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Google Pay-style Attendance Confirmation Animations */

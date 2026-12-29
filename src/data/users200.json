@@ -70,11 +70,11 @@
     "totalFee": 3200,
     "paidAmount": 3200,
     "dueAmount": 0,
-    "streakDays": 28,
+    "streakDays": 1,
     "batch": "Evening 6:30 PM",
     "trainer": "Nisha Ma’am",
     "goal": "Fat Loss",
-    "lastCheckIn": "2026-12-28",
+    "lastCheckIn": "2026-12-29",
     "attendance": {
       "2026-12-01": "Present",
       "2026-12-02": "Present",
@@ -104,11 +104,11 @@
       "2026-12-26": "Present",
       "2026-12-27": "Present",
       "2026-12-28": "Absent",
-      "2026-12-29": "Absent",
+      "2026-12-29": "Present",
       "2026-12-30": "Absent",
       "2026-12-31": "Absent"
     },
-    "checkedInToday": false
+    "checkedInToday": true
   },
   {
     "id": "MCG-2002",

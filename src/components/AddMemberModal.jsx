@@ -66,24 +66,25 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-[#111827]/50 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#052E16]/55 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      <div className="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden">
-        <div className="hero-orange-gradient text-white px-6 py-5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center">
-              <UserPlus className="w-5 h-5" />
+      <div className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden ring-1 ring-emerald-200/70">
+        <div className="pass-hero-surface text-white px-6 py-5 flex items-center justify-between relative overflow-hidden">
+          <div className="pass-dot-grid absolute inset-0 opacity-35 pointer-events-none" />
+          <div className="flex items-center gap-3 relative z-10">
+            <div className="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center">
+              <UserPlus className="w-5 h-5 text-emerald-300" />
             </div>
             <div>
-              <h3 className="text-lg font-extrabold leading-tight">Add New Member</h3>
-              <p className="text-xs text-orange-100">Auto-generates MCG ID & updates KPIs</p>
+              <h3 className="font-display text-lg font-extrabold leading-tight">Add New Member</h3>
+              <p className="text-xs text-emerald-100/85">Auto-generates MCG ID & updates KPIs</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-2xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
+            className="relative z-10 w-9 h-9 rounded-2xl glass-pill hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -108,7 +109,7 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
                 if (error) setError('')
               }}
               placeholder="e.g. Rishabh Sinha"
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400/70"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F2F7F4] border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
             />
           </div>
 
@@ -125,7 +126,7 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
                   if (error) setError('')
                 }}
                 placeholder="+91 98350 12345"
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400/70"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F2F7F4] border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
               />
             </div>
             <div>
@@ -137,7 +138,7 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
                 placeholder="Malahi Pakri"
-                className="w-full px-4 py-2.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400/70"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#F2F7F4] border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
               />
             </div>
           </div>
@@ -150,7 +151,7 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
               <select
                 value={planName}
                 onChange={(e) => handlePlanChange(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400/70"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F2F7F4] border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
               >
                 {PLAN_OPTIONS.map((plan) => (
                   <option key={plan.name} value={plan.name}>
@@ -167,7 +168,7 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400/70"
+                className="w-full px-3.5 py-2.5 rounded-2xl bg-[#F2F7F4] border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
               />
             </div>
           </div>
@@ -182,7 +183,7 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
               step="50"
               value={amountPaid}
               onChange={(e) => setAmountPaid(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400/70"
+              className="w-full px-4 py-2.5 rounded-2xl bg-[#F2F7F4] border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
             />
             <div className="flex items-center justify-between text-xs mt-1.5 px-1">
               <span className="text-slate-500">Plan Fee: {formatINR(selectedPlan.fee)}</span>
@@ -206,7 +207,7 @@ export default function AddMemberModal({ isOpen, onClose, onAddMember }) {
             </button>
             <button
               type="submit"
-              className="flex-1 py-2.5 rounded-2xl hero-orange-gradient text-white text-sm font-bold shadow-orange-glow hover:opacity-95 transition-opacity cursor-pointer"
+              className="flex-1 py-2.5 rounded-2xl cta-green-gradient text-[#052E16] text-sm font-extrabold shadow-mint-glow hover:brightness-105 transition-all cursor-pointer"
             >
               Save Member
             </button>

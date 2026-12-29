@@ -150,13 +150,13 @@ export default function GatekeepPage({ onLookupMember, onMarkAttendanceToday }) 
     <div className="max-w-md mx-auto space-y-5 pb-10">
       {/* Scanner Entry / Live Camera Card */}
       {!scannedMember && !showConfirmation && (
-        <div className="bg-white rounded-3xl p-6 shadow-soft space-y-5">
+        <div className="glass-card rounded-3xl p-6 space-y-5">
           <div className="text-center space-y-1.5">
-            <div className="w-14 h-14 rounded-3xl hero-orange-gradient text-white flex items-center justify-center mx-auto shadow-orange-glow">
+            <div className="w-14 h-14 rounded-3xl dark-green-surface text-emerald-300 flex items-center justify-center mx-auto shadow-green-glow ring-1 ring-emerald-400/25">
               <ScanLine className="w-7 h-7" />
             </div>
-            <h2 className="text-xl font-extrabold text-[#111827] pt-1">Gatekeeper Scanner</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="font-display text-xl font-extrabold text-[#0A0F0D] pt-1">Gatekeeper Scanner</h2>
+            <p className="text-xs text-slate-600">
               Scan a member&apos;s QR pass to verify membership & mark today&apos;s attendance.
             </p>
           </div>
@@ -172,11 +172,11 @@ export default function GatekeepPage({ onLookupMember, onMarkAttendanceToday }) 
             <div className="space-y-3">
               <div
                 id="gatekeep-qr-reader"
-                className="w-full rounded-2xl overflow-hidden bg-[#111827] min-h-[260px]"
+                className="w-full rounded-2xl overflow-hidden bg-[#052E16] min-h-[260px]"
               />
               <button
                 onClick={stopScanner}
-                className="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3 rounded-2xl bg-white/80 hover:bg-emerald-50 border border-emerald-900/10 text-[#0A0F0D] text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
                 Close Scanner
@@ -185,7 +185,7 @@ export default function GatekeepPage({ onLookupMember, onMarkAttendanceToday }) 
           ) : (
             <button
               onClick={startScanner}
-              className="w-full py-4 px-5 rounded-2xl hero-orange-gradient text-white text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-orange-glow hover:opacity-95 transition-opacity cursor-pointer"
+              className="w-full py-4 px-5 rounded-2xl cta-green-gradient text-[#052E16] text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-mint-glow hover:brightness-105 transition-all cursor-pointer"
             >
               <Camera className="w-5 h-5" />
               Open QR Scanner
@@ -193,24 +193,24 @@ export default function GatekeepPage({ onLookupMember, onMarkAttendanceToday }) 
           )}
 
           {/* Fallback manual lookup for desktop testing */}
-          <div className="pt-3 border-t border-slate-100">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+          <div className="pt-3 border-t border-emerald-900/10">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-900/50 mb-2">
               Or lookup by Member ID
             </p>
             <form onSubmit={handleManualSubmit} className="flex gap-2">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-emerald-700/55 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={manualId}
                   onChange={(e) => setManualId(e.target.value)}
                   placeholder="MCG-1041 or MCG-2001"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400/60"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-white/80 border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
                 />
               </div>
               <button
                 type="submit"
-                className="px-4 py-2.5 rounded-2xl bg-[#111827] hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-2xl dark-green-surface hover:opacity-95 text-white text-xs font-bold transition-opacity cursor-pointer"
               >
                 Fetch
               </button>
@@ -222,25 +222,26 @@ export default function GatekeepPage({ onLookupMember, onMarkAttendanceToday }) 
       {/* Scanned Member Details Card */}
       {scannedMember && !showConfirmation && (
         <div className="space-y-4">
-          <div className="bg-white rounded-3xl shadow-soft overflow-hidden">
+          <div className="glass-card rounded-3xl overflow-hidden">
             {/* Header Banner */}
-            <div className="bg-[#111827] text-white p-5 flex items-start justify-between gap-3">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-widest text-orange-400">
+            <div className="pass-hero-surface text-white p-5 flex items-start justify-between gap-3 relative overflow-hidden">
+              <div className="pass-dot-grid absolute inset-0 opacity-35 pointer-events-none" />
+              <div className="relative z-10">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-200">
                   {scannedMember.id}
                 </span>
-                <h2 className="text-2xl font-extrabold mt-0.5">{scannedMember.name}</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <h2 className="font-display text-2xl font-extrabold mt-0.5">{scannedMember.name}</h2>
+                <p className="text-xs text-emerald-100/75 mt-0.5">
                   {scannedMember.planType}
                 </p>
               </div>
               <span
-                className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
+                className={`relative z-10 px-3 py-1 rounded-full text-xs font-bold shrink-0 backdrop-blur-md ${
                   daysLeft < 0
-                    ? 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-400/30'
+                    ? 'bg-rose-950/45 text-rose-200 ring-1 ring-rose-300/40'
                     : daysLeft <= 3
-                    ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/30'
-                    : 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30'
+                    ? 'bg-amber-950/35 text-amber-200 ring-1 ring-amber-200/40'
+                    : 'bg-emerald-300/20 text-emerald-100 ring-1 ring-emerald-200/40'
                 }`}
               >
                 {daysLeft < 0
@@ -254,46 +255,46 @@ export default function GatekeepPage({ onLookupMember, onMarkAttendanceToday }) 
             {/* Member Details Grid */}
             <div className="p-5 space-y-3.5 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 flex items-center gap-2">
-                  <User className="w-4 h-4 text-orange-500" />
+                <span className="text-slate-600 flex items-center gap-2">
+                  <User className="w-4 h-4 text-emerald-600" />
                   Gender
                 </span>
-                <span className="font-semibold text-[#111827]">
+                <span className="font-semibold text-[#0A0F0D]">
                   {scannedMember.gender || '—'}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-orange-500" />
+                <span className="text-slate-600 flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-emerald-600" />
                   Phone
                 </span>
-                <span className="font-semibold text-[#111827]">{scannedMember.phone}</span>
+                <span className="font-semibold text-[#0A0F0D]">{scannedMember.phone}</span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 flex items-center gap-2">
-                  <CalendarDays className="w-4 h-4 text-orange-500" />
+                <span className="text-slate-600 flex items-center gap-2">
+                  <CalendarDays className="w-4 h-4 text-emerald-600" />
                   Start Date
                 </span>
-                <span className="font-semibold text-[#111827]">
+                <span className="font-semibold text-[#0A0F0D]">
                   {formatDateShort(scannedMember.startDate)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 flex items-center gap-2">
-                  <CalendarDays className="w-4 h-4 text-orange-500" />
+                <span className="text-slate-600 flex items-center gap-2">
+                  <CalendarDays className="w-4 h-4 text-emerald-600" />
                   Expiry Date
                 </span>
-                <span className="font-semibold text-[#111827]">
+                <span className="font-semibold text-[#0A0F0D]">
                   {formatDateShort(scannedMember.expiryDate)}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-slate-100">
-                <span className="text-slate-500 flex items-center gap-2">
-                  <CreditCard className="w-4 h-4 text-orange-500" />
+              <div className="flex items-center justify-between pt-3 border-t border-emerald-900/10">
+                <span className="text-slate-600 flex items-center gap-2">
+                  <CreditCard className="w-4 h-4 text-emerald-600" />
                   Fee Status
                 </span>
                 {feePaid ? (
@@ -359,7 +360,7 @@ export default function GatekeepPage({ onLookupMember, onMarkAttendanceToday }) 
             </div>
           </div>
 
-          <h2 className="text-2xl font-extrabold text-[#111827]">Attendance Marked!</h2>
+          <h2 className="font-display text-2xl font-extrabold text-[#052E16]">Attendance Marked!</h2>
           <p className="text-sm text-slate-500 mt-1.5">
             {confirmedName} • Checked in for {formatDateShort(todayIso)}
           </p>
