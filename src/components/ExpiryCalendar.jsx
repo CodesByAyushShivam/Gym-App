@@ -70,16 +70,16 @@ export default function ExpiryCalendar({ members, selectedDate, onSelectDate }) 
   }
 
   return (
-    <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-soft">
+    <div className="glass-card rounded-3xl p-5 sm:p-6">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl dark-green-surface text-emerald-300 flex items-center justify-center shrink-0">
             <CalendarDays className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-[#111827]">Membership Expiry Calendar</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="font-display text-lg font-bold text-[#0A0F0D]">Membership Expiry Calendar</h2>
+            <p className="text-xs text-slate-600">
               Click any highlighted date to view members & send WhatsApp reminders
             </p>
           </div>
@@ -88,21 +88,21 @@ export default function ExpiryCalendar({ members, selectedDate, onSelectDate }) 
         <div className="flex items-center gap-1.5">
           <button
             onClick={goPrev}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-white/80 hover:bg-emerald-50 text-[#064E3B] border border-emerald-900/10 transition-colors cursor-pointer"
             title="Previous month"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={goToday}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#111827] transition-colors cursor-pointer min-w-[132px] text-center"
+            className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-emerald-50 text-xs font-semibold text-[#0A0F0D] border border-emerald-900/10 transition-colors cursor-pointer min-w-[132px] text-center"
             title="Jump to current month"
           >
             {monthLabel}
           </button>
           <button
             onClick={goNext}
-            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-white/80 hover:bg-emerald-50 text-[#064E3B] border border-emerald-900/10 transition-colors cursor-pointer"
             title="Next month"
           >
             <ChevronRight className="w-4 h-4" />
@@ -160,7 +160,7 @@ export default function ExpiryCalendar({ members, selectedDate, onSelectDate }) 
           const hasRenewed = categories.includes('renewed')
           const hasAny = list.length > 0
 
-          let cellStyle = 'bg-[#F8F9FA] text-slate-700 hover:bg-slate-100 border border-transparent'
+          let cellStyle = 'bg-white/60 text-slate-700 hover:bg-emerald-50 border border-white/80'
           if (hasUrgent) {
             cellStyle =
               'bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100/80'
@@ -176,7 +176,7 @@ export default function ExpiryCalendar({ members, selectedDate, onSelectDate }) 
           }
 
           if (isSelected) {
-            cellStyle += ' ring-2 ring-orange-500 ring-offset-1'
+            cellStyle += ' ring-2 ring-emerald-500 ring-offset-1'
           }
 
           return (
@@ -190,7 +190,7 @@ export default function ExpiryCalendar({ members, selectedDate, onSelectDate }) 
                 <span
                   className={`text-xs sm:text-sm font-bold leading-none ${
                     isToday
-                      ? 'bg-[#111827] text-white px-1.5 py-0.5 rounded-lg'
+                      ? 'dark-green-surface text-emerald-300 px-1.5 py-0.5 rounded-lg'
                       : ''
                   }`}
                 >
