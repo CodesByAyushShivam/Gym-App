@@ -30,6 +30,7 @@ import {
 import OwnerDashboard from './components/OwnerDashboard'
 import MemberAttendanceCalendar from './components/MemberAttendanceCalendar'
 import GatekeepPage from './components/GatekeepPage'
+import CursorGlow from './components/CursorGlow'
 
 function getLocalTodayIso() {
   const d = new Date()
@@ -318,6 +319,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] text-[#111827] flex">
+      <CursorGlow />
       {/* Slim Dark Left Icon Sidebar (Admin /admin Route Only) */}
       {isAdminRoute && (
         <aside className="hidden md:flex w-20 bg-[#111827] text-white flex-col items-center py-6 justify-between shrink-0 sticky top-0 h-screen">
